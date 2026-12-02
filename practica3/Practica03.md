@@ -47,7 +47,7 @@ git switch master
 git pull
 git status
 ```
-![Imagen](/img-p3/1.png)
+![Imagen](img-p3/1.png)
 **Deberías ver:** `nothing to commit, working tree clean`.
 
 ### Paso 2. Empezar un cambio sin terminarlo
@@ -56,7 +56,7 @@ git status
 echo "- Tarea a medias (borrador)" >> pendientes.md
 git status
 ```
-![Imagen](/img-p3/2.png)
+![Imagen](img-p3/2.png)
 **Deberías ver:** `pendientes.md` como *modified*.
 
 ### Paso 3. Guardar el trabajo en el stash
@@ -65,13 +65,13 @@ git status
 git stash push -m "borrador de tareas"
 git status
 ```
-![Imagen](/img-p3/3.png)
+![Imagen](img-p3/3.png)
 **Deberías ver:** el árbol de trabajo limpio otra vez. Tu cambio quedó guardado en un cajón temporal.
 
 ```bash
 git stash list
 ```
-![Imagen](/img-p3/4.png)
+![Imagen](img-p3/4.png)
 
 **Deberías ver:** algo como `stash@{0}: On master: borrador de tareas`.
 
@@ -85,7 +85,7 @@ git commit -m "Agrega autor al README"
 git switch master
 git merge corrige-readme
 ```
-![Imagen](/img-p3/5.png)
+![Imagen](img-p3/5.png)
 
 ### Paso 5. Recuperar tu borrador
 
@@ -94,7 +94,7 @@ git stash pop
 git status
 cat pendientes.md
 ```
-![Imagen](/img-p3/6.png)
+![Imagen](img-p3/6.png)
 
 **Deberías ver:** el cambio de `pendientes.md` de vuelta y `stash list` vacío.
 
@@ -105,14 +105,14 @@ git add .
 git commit -m "Agrega tarea pendiente"
 git push
 ```
-![Imagen](/img-p3/7.png)
+![Imagen](img-p3/7.png)
 
 ### Punto de control A
 - `git stash list` no muestra nada.
 - `git log --oneline` incluye "Agrega autor al README" y "Agrega tarea pendiente".
 
-![Imagen](/img-p3/8.png)
 ---
+![Imagen](img-p3/8.png)
 
 ## Parte B. Provocar y resolver un conflicto de fusión
 
@@ -124,7 +124,7 @@ git push
 git switch master
 git switch -c version-a
 ```
-![Imagen](/img-p3/9.png)
+![Imagen](img-p3/9.png)
 
 Edita la primera línea de `pendientes.md`:
 
@@ -133,7 +133,7 @@ sed -i.bak '1s/.*/# Lista de pendientes (versión A)/' pendientes.md && rm pendi
 git add pendientes.md
 git commit -m "Cambia título a versión A"
 ```
-![Imagen](/img-p3/10.png)
+![Imagen](img-p3/10.png)
 
 Ahora la otra rama, también desde `master`:
 
@@ -144,7 +144,7 @@ sed -i.bak '1s/.*/# Pendientes del proyecto (versión B)/' pendientes.md && rm p
 git add pendientes.md
 git commit -m "Cambia título a versión B"
 ```
-![Imagen](/img-p3/11.png)
+![Imagen](img-p3/11.png)
 
 > `sed` reemplaza la línea 1 del archivo. Si prefieres, puedes abrir `pendientes.md` en tu editor y cambiar el título a mano en cada rama.
 
@@ -154,7 +154,7 @@ git commit -m "Cambia título a versión B"
 git switch master
 git merge version-a
 ```
-![Imagen](/img-p3/12.png)
+![Imagen](img-p3/12.png)
 
 **Deberías ver:** una fusión limpia (*Fast-forward*).
 
@@ -163,7 +163,7 @@ git merge version-a
 ```bash
 git merge version-b
 ```
-![Imagen](/img-p3/13.png)
+![Imagen](img-p3/13.png)
 
 **Deberías ver:**
 
@@ -195,7 +195,7 @@ La primera líneas del archivo se verán así:
 | `=======` | Separador entre ambas versiones. |
 | `>>>>>>> version-b` | Fin de la versión que intentas fusionar. |
 
-![Imagen](/img-p3/14.png)
+![Imagen](img-p3/14.png)
 
 ### Paso 5. Resolver el conflicto
 
@@ -213,7 +213,7 @@ git add pendientes.md
 git commit -m "Resuelve conflicto de título en pendientes"
 git log --oneline --graph
 ```
-![Imagen](/img-p3/15.png)
+![Imagen](img-p3/15.png)
 **Deberías ver:** un gráfico donde las ramas `version-a` y `version-b` se unen en un commit de fusión.
 
 Limpia las ramas y sube el resultado:
@@ -222,7 +222,7 @@ Limpia las ramas y sube el resultado:
 git branch -d version-a version-b
 git push
 ```
-![Imagen](/img-p3/16.png)
+![Imagen](img-p3/16.png)
 > **Si te asustas a mitad del conflicto:** `git merge --abort` cancela la fusión y regresa todo al estado anterior.
 
 ### Punto de control B
@@ -245,7 +245,7 @@ cd ..
 git clone git@github.com:TU-USUARIO/practica-git.git practica-git-companera
 cd practica-git-companera
 ```
-![Imagen](/img-p3/17.png)
+![Imagen](img-p3/17.png)
 ### Paso 2. La "compañera" hace un cambio y lo sube
 
 ```bash
@@ -254,7 +254,7 @@ git add .
 git commit -m "Compañera: agrega tarea de documentación"
 git push
 ```
-![Imagen](/img-p3/18.png)
+![Imagen](img-p3/18.png)
 
 ### Paso 3. Tú todavía no tienes ese cambio
 
@@ -264,7 +264,7 @@ Regresa a tu carpeta original:
 cd ../practica-git
 git log --oneline -3
 ```
-![Imagen](/img-p3/19.png)
+![Imagen](img-p3/19.png)
 
 **Deberías ver:** que el commit de la compañera **no** aparece aún.
 
@@ -274,7 +274,7 @@ git log --oneline -3
 git fetch
 git log --oneline master..origin/master
 ```
-![Imagen](/img-p3/20.png)
+![Imagen](img-p3/20.png)
 
 **Deberías ver:** el commit "Compañera: agrega tarea de documentación". `fetch` descarga la información pero **no modifica** tus archivos.
 
@@ -284,7 +284,7 @@ git log --oneline master..origin/master
 git pull
 cat pendientes.md
 ```
-![Imagen](/img-p3/21.png)
+![Imagen](img-p3/21.png)
 
 **Deberías ver:** la tarea de tu compañera ya en tu archivo.
 
@@ -308,7 +308,7 @@ echo "- Tarea mía 2" >> pendientes.md
 git add . && git commit -m "Agrega mi tarea 2"
 git push
 ```
-![Imagen](/img-p3/22.png)
+![Imagen](img-p3/22.png)
 
 **Deberías ver:** un error `rejected ... fetch first`. Git te protege de pisar el trabajo de otra persona.
 
@@ -317,7 +317,7 @@ Solución:
 ```bash
 git pull --no-rebase
 ```
-![Imagen](/img-p3/23.png)
+![Imagen](img-p3/23.png)
 
 Como ambos agregaron líneas al final del mismo archivo, es probable que haya un **conflicto**. Resuélvelo como en la Parte B (conserva ambas tareas, borra las marcas), y luego:
 
@@ -326,7 +326,7 @@ git add pendientes.md
 git commit -m "Fusiona tareas de ambos"
 git push
 ```
-![Imagen](/img-p3/24.png)
+![Imagen](img-p3/24.png)
 
 ### Punto de control C
 - En GitHub, el historial muestra los commits de ambas copias.
@@ -351,7 +351,7 @@ cd ..
 git clone git@github.com:TU-USUARIO/Spoon-Knife.git
 cd Spoon-Knife
 ```
-![Imagen](/img-p3/25.png)
+![Imagen](img-p3/25.png)
 
 ### Paso 3. Conectar el repositorio original como `upstream`
 
@@ -359,7 +359,7 @@ cd Spoon-Knife
 git remote add upstream https://github.com/octocat/Spoon-Knife.git
 git remote -v
 ```
-![Imagen](/img-p3/26.png)
+![Imagen](img-p3/26.png)
 
 **Deberías ver:** `origin` (tu fork) y `upstream` (el original).
 
@@ -372,7 +372,7 @@ git add saludo.txt
 git commit -m "Agrega saludo de práctica"
 git push -u origin mi-primera-contribucion
 ```
-![Imagen](/img-p3/27.png)
+![Imagen](img-p3/27.png)
 
 ### Paso 5. Abrir el Pull Request
 1. En tu fork, haz clic en **Compare & pull request**.
@@ -409,7 +409,7 @@ git tag
 git push origin v1.0
 ```
 
-![Imagen](/img-p3/29.png)
+![Imagen](img-p3/29.png)
 **Deberías ver:** `v1.0` en la lista y, en GitHub, dentro de *Releases / Tags*.
 
 ---
@@ -443,7 +443,7 @@ git push origin v1.0
 3. Usa `git stash` en mitad del proceso para atender un cambio urgente en `master`.
 4. Abre un Pull Request con todo el trabajo y fusiónalo.
 5. Etiqueta el resultado como `v1.1` y súbelo a GitHub.
-![Imagen](/img-p3/30.png)
+![Imagen](img-p3/30.png)
 
 ---
 
